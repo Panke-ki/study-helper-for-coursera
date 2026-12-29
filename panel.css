@@ -1,0 +1,144 @@
+/* Панель Study Helper for Coursera. Все начинается с #ch-helper-panel, чтобы не задеть стили сайта. */
+#ch-helper-panel {
+  --bg: #ffffff; --raised: #f3f5f8; --line: #dfe3ea; --text: #1c2330; --muted: #5b6577;
+  --accent: #0056d2; --accent-text: #ffffff; --hover: #e8ecf2; --ok: #1a7f4e;
+  all: initial;
+  position: fixed; z-index: 2147483647; box-sizing: border-box; width: 300px; height: 620px;
+  max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 10px 32px rgba(15, 23, 42, .22);
+  font: 13px/1.45 system-ui, "Segoe UI", sans-serif;
+}
+#ch-helper-panel[data-theme="dark"] {
+  --bg: #1b1f27; --raised: #262b35; --line: #363d4a; --text: #e9ecf2; --muted: #a3acbc;
+  --accent: #7fb0ff; --accent-text: #0d1b33; --hover: #303744; --ok: #6fd6a0;
+  color-scheme: dark;
+}
+#ch-helper-panel *, #ch-helper-panel *::before { box-sizing: border-box; }
+#ch-helper-panel [hidden] { display: none !important; }
+#ch-helper-panel button {
+  all: unset; box-sizing: border-box; cursor: pointer; text-align: center; user-select: none;
+  font: inherit; color: inherit;
+}
+#ch-helper-panel button:focus-visible, #ch-helper-panel input:focus-visible, #ch-helper-panel textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+#ch-helper-panel button:disabled { cursor: wait; }
+
+/* Шапка: за нее окно перетаскивают */
+#ch-helper-panel .ch-head {
+  display: flex; align-items: center; gap: 8px; padding: 10px 8px 8px 14px; flex: none;
+  cursor: grab; user-select: none; touch-action: none;
+}
+#ch-helper-panel.ch-moving .ch-head, #ch-helper-panel.ch-moving .ch-bubble { cursor: grabbing; }
+#ch-helper-panel .ch-title { font-weight: 650; font-size: 14px; }
+#ch-helper-panel .ch-ver { color: var(--muted); font-size: 11px; margin-right: auto; }
+#ch-helper-panel .ch-icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--muted); }
+#ch-helper-panel .ch-icon:hover { background: var(--hover); color: var(--text); }
+
+/* Вкладки и переключатели из нескольких вариантов */
+#ch-helper-panel .ch-seg { display: flex; gap: 2px; padding: 3px; background: var(--raised); border-radius: 10px; }
+#ch-helper-panel .ch-seg button { flex: 1 1 0; min-width: 0; padding: 5px 4px; border-radius: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+#ch-helper-panel .ch-seg button:hover { color: var(--text); }
+#ch-helper-panel .ch-seg button[aria-selected="true"], #ch-helper-panel .ch-seg button[aria-pressed="true"] {
+  background: var(--bg); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, .18);
+}
+#ch-helper-panel .ch-tabs { margin: 0 12px; flex: none; }
+
+#ch-helper-panel .ch-egg { display: flex; align-items: flex-start; gap: 4px; margin: 10px 12px 0; padding: 10px 4px 10px 12px; flex: none; background: var(--raised); border-radius: 10px; }
+#ch-helper-panel .ch-egg > div { flex: 1; min-width: 0; }
+#ch-helper-panel .ch-egg p { margin: 0 0 6px; font: inherit; color: inherit; }
+
+#ch-helper-panel .ch-body { padding: 12px; overflow: auto; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; scrollbar-width: thin; }
+#ch-helper-panel .ch-pane { display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto; }
+/* Высота окна постоянная: свободное место вкладки забирает блок .ch-fill */
+#ch-helper-panel .ch-fill { flex: 1 0 76px; min-height: 0; display: flex; flex-direction: column; }
+/* Самый длинный итог «Написать ответ»: подпись и карточка с заголовком, счетом и двумя строками подсказки */
+#ch-helper-panel [data-pane="ai"] .ch-fill { flex-basis: 106px; }
+#ch-helper-panel .ch-card { padding: 9px 12px; background: var(--raised); border-radius: 10px; font-size: 12px; }
+#ch-helper-panel #ch-course { flex-basis: auto; justify-content: center; gap: 4px; }
+#ch-helper-panel .ch-course-name { font-weight: 600; font-size: 13px; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+#ch-helper-panel .ch-bar { flex: none; height: 6px; margin: 3px 0 1px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#ch-helper-panel .ch-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width .3s; }
+#ch-helper-panel #ch-answer-sum { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+#ch-helper-panel #ch-answer-sum > :empty { display: none; }
+#ch-helper-panel #ch-tips { flex: 1; margin-top: 8px; display: flex; flex-direction: column; justify-content: center; gap: 5px; color: var(--muted); }
+#ch-helper-panel .ch-row { display: flex; gap: 8px; align-items: center; }
+#ch-helper-panel .ch-hint { color: var(--muted); font-size: 12px; }
+#ch-helper-panel .ch-label { font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+
+#ch-helper-panel .ch-btn { padding: 8px 12px; border-radius: 9px; background: var(--raised); font-weight: 600; }
+#ch-helper-panel .ch-btn:hover { background: var(--hover); }
+#ch-helper-panel .ch-duo .ch-btn { flex: 1 1 0; min-width: 0; padding: 8px 4px; white-space: nowrap; }
+/* Отправка: второй ряд под «Решить тест» и «Написать ответ» */
+#ch-helper-panel .ch-send { margin-top: -4px; }
+#ch-helper-panel .ch-send .ch-btn { padding: 6px 4px; }
+#ch-helper-panel .ch-send .ch-btn:disabled { background: var(--raised); }
+/* Кнопки «Непройденный»: в карточке «Курса» фон обратный, чтобы не слились с ней */
+#ch-helper-panel .ch-todo .ch-btn { padding: 6px 4px; }
+#ch-helper-panel .ch-todo .ch-btn:disabled { opacity: .45; cursor: default; background: var(--raised); }
+#ch-helper-panel .ch-card .ch-todo { margin-top: 4px; }
+#ch-helper-panel .ch-card .ch-todo .ch-btn { background: var(--bg); }
+#ch-helper-panel .ch-card .ch-todo .ch-btn:hover { background: var(--hover); }
+#ch-helper-panel .ch-card .ch-todo .ch-btn:disabled { background: var(--bg); }
+#ch-helper-panel .ch-main { background: var(--accent); color: var(--accent-text); }
+#ch-helper-panel .ch-main:hover { background: var(--accent); filter: brightness(1.1); }
+#ch-helper-panel .ch-grow { flex: 1; min-width: 0; }
+#ch-helper-panel .ch-link { color: var(--accent); font-size: 12px; }
+#ch-helper-panel .ch-link:hover { text-decoration: underline; }
+
+/* Тумблеры */
+#ch-helper-panel .ch-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; cursor: pointer; font: inherit; color: inherit; }
+#ch-helper-panel .ch-switch input {
+  all: unset; box-sizing: border-box; flex: none; position: relative; width: 34px; height: 20px;
+  border-radius: 10px; background: #8791a3; cursor: pointer; transition: background .15s;
+}
+#ch-helper-panel .ch-switch input::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s;
+}
+#ch-helper-panel .ch-switch input:checked { background: var(--accent); }
+#ch-helper-panel .ch-switch input:checked::before { left: 17px; background: var(--accent-text); }
+
+#ch-helper-panel input[type="number"], #ch-helper-panel textarea {
+  margin: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: 9px; box-shadow: none;
+  background: var(--bg); color: var(--text); font: inherit;
+}
+#ch-helper-panel input[type="number"] { width: 54px; height: auto; flex: none; }
+#ch-helper-panel textarea { display: block; width: 100%; flex: 1 1 0; min-height: 0; resize: none; }
+
+/* Журнал всегда темный: цвета строк подобраны под темный фон */
+#ch-helper-panel .ch-log { flex: 1 1 0; min-height: 0; margin-top: 8px; overflow: auto; scrollbar-width: thin; background: #11141a; color: #cdd6f4; border-radius: 9px; padding: 6px 8px; font: 11px/1.45 ui-monospace, Consolas, monospace; }
+
+/* Место на три строки есть всегда: иначе длинный статус сжимал бы вкладку */
+#ch-helper-panel .ch-foot { flex: none; min-height: 67px; scrollbar-width: thin; padding: 9px 14px 4px; border-top: 1px solid var(--line); font-size: 12px; overflow-wrap: anywhere; max-height: 110px; overflow: auto; }
+/* В низком окне панель и так ниже обычной – место нужнее вкладке */
+@media (max-height: 747px) { #ch-helper-panel .ch-foot { min-height: 36px; } }
+/* Ник под строкой состояния */
+#ch-helper-panel .ch-by { flex: none; padding: 0 14px 7px; text-align: right; color: var(--muted); font-size: 11px; line-height: 1.2; }
+#ch-helper-panel #ch-status-read { color: var(--ok); margin-top: 4px; }
+
+/* Края, за которые меняют размер */
+#ch-helper-panel .ch-size { position: absolute; touch-action: none; }
+#ch-helper-panel [data-dir="n"], #ch-helper-panel [data-dir="s"] { left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+#ch-helper-panel [data-dir="e"], #ch-helper-panel [data-dir="w"] { top: 12px; bottom: 12px; width: 6px; cursor: ew-resize; }
+#ch-helper-panel [data-dir="ne"], #ch-helper-panel [data-dir="sw"] { width: 13px; height: 13px; cursor: nesw-resize; }
+#ch-helper-panel [data-dir="nw"], #ch-helper-panel [data-dir="se"] { width: 13px; height: 13px; cursor: nwse-resize; }
+#ch-helper-panel [data-dir*="n"] { top: 0; }
+#ch-helper-panel [data-dir*="s"] { bottom: 0; }
+#ch-helper-panel [data-dir*="e"] { right: 0; }
+#ch-helper-panel [data-dir*="w"] { left: 0; }
+
+/* Свернутый вид – круглая кнопка */
+#ch-helper-panel .ch-bubble { display: none; }
+#ch-helper-panel[data-min] { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); }
+#ch-helper-panel[data-min] > * { display: none; }
+#ch-helper-panel[data-min] > .ch-bubble { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--accent-text); font-weight: 700; font-size: 15px; touch-action: none; }
+#ch-helper-panel[data-min] > .ch-bubble:focus-visible { outline-offset: -5px; outline-color: var(--accent-text); }
+@media (prefers-reduced-motion: reduce) { #ch-helper-panel * { transition: none !important; } }
+/* Названия уровней разной длины: ширина по тексту, иначе в узком окне не помещаются */
+#ch-helper-panel #ch-levels button { flex: 1 1 auto; padding: 5px 2px; }
+#ch-helper-panel[data-theme="dark"] .ch-seg button[aria-selected="true"],
+#ch-helper-panel[data-theme="dark"] .ch-seg button[aria-pressed="true"] { background: #434c5e; }
+/* Иконки внутри текста */
+#ch-helper-panel .ch-ico { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -.2em; }

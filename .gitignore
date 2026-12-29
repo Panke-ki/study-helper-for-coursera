@@ -1,0 +1,17 @@
+# Сборки и ключ подписи расширения
+*.zip
+*.crx
+*.pem
+
+# Секреты и выгруженные логи
+.env*
+ch-sniff*.json
+
+# Зависимости, система, редакторы
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/settings.local.json

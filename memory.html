@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Study Helper for Coursera – память ответов</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 15px; margin: 0; overflow-wrap: anywhere; }
+  p { margin: 0 0 16px; }
+  .soft { opacity: .8; font-size: 13px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  input { flex: 1 1 220px; min-width: 0; }
+  input, select, button { padding: 7px 10px; font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  [hidden] { display: none; }
+  #msg:empty { display: none; }
+  #msg.bad { color: #d33; opacity: 1; }
+  #clear { margin-left: auto; color: #d33; }
+  @media (prefers-color-scheme: dark) { #clear, #msg.bad { color: #ff9a9a; } }
+  article { padding: 12px 0; border-top: 1px solid #8884; }
+  article p { margin: 6px 0 0; }
+  article ul { margin: 0; padding-left: 20px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>Память ответов</h1>
+<p class="soft">Ответы на тесты, которые расширение запомнило. Хранятся только в этом браузере, текст вариантов записан строчными буквами.</p>
+<div class="bar">
+  <input id="find" type="search" placeholder="Поиск по вопросам и ответам" aria-label="Поиск по вопросам и ответам">
+  <select id="group" aria-label="Какие вопросы показать"></select>
+  <button id="export" type="button">Экспорт в .txt</button>
+</div>
+<div class="bar">
+  <button id="save" type="button" title="Сохраняет всю память в файл .json. Из него ее можно вернуть после переустановки или на другом компьютере">Сохранить копию</button>
+  <button id="restore" type="button" title="Добавляет ответы из файла .json к тем, что уже есть. Текущая память не удаляется">Загрузить копию</button>
+  <button id="clear" type="button" title="Удаляет все запомненные ответы. Перед этим спросит подтверждение">Очистить память…</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+<p id="msg" class="soft" role="status"></p>
+<p id="count" class="soft" role="status"></p>
+<div id="list"></div>
+<script src="lang.js"></script>
+<script src="memstore.js"></script>
+<script src="memory.js"></script>
+</body>
+</html>
